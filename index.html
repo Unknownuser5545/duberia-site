@@ -50,11 +50,12 @@ nav a.shop{background:var(--ink);color:#fff}
 
 /* hero */
 .hero{min-height:100svh;background:var(--plum);color:var(--cream);position:relative;display:grid;grid-template-rows:1fr auto;padding:96px max(16px,4vw) 36px;overflow:hidden}
-.stagebox{position:relative;display:grid;place-items:center}
-.hero .big{--n:6;text-align:center;color:#F7D9E8;white-space:nowrap;user-select:none}
-.float{position:absolute;left:50%;top:50%;height:min(62vh,520px,78vw);width:auto;transform:translate(-50%,-50%) rotate(-6deg);filter:drop-shadow(0 40px 40px rgba(0,0,0,.35));animation:bob 6s ease-in-out infinite}
-@media(max-width:620px){.hero .float{height:min(44vh,64vw)}.layer .float{height:min(42vh,58vw)}}
-@keyframes bob{50%{transform:translate(-50%,-53%) rotate(-3deg)}}
+.stagebox{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:4vw;max-width:1500px;width:100%;margin:0 auto}
+.stagebox .big{text-align:left}
+@media(max-width:760px){.stagebox{grid-template-columns:minmax(0,1fr);gap:20px;align-content:center}.stagebox .big{text-align:center}}
+.hero .big{--n:6;color:#F7D9E8;white-space:nowrap;user-select:none}
+.float{justify-self:center;height:min(62vh,520px);width:auto;max-width:100%;object-fit:contain;transform:rotate(-6deg);filter:drop-shadow(0 40px 40px rgba(0,0,0,.35));animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3%) rotate(-3deg)}}
 .hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
 .hero-foot p{max-width:30em;font-size:18px}
 .hero-foot b{display:block;font-size:20px;margin-bottom:4px}
@@ -64,14 +65,14 @@ nav a.shop{background:var(--ink);color:#fff}
 #colours{height:440vh;position:relative}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden}
 .layer{position:absolute;inset:0;background:var(--c);color:var(--t);display:grid;grid-template-rows:1fr auto;padding:96px max(16px,4vw) 36px;will-change:clip-path}
-.layer .big{text-align:center;white-space:nowrap;opacity:.95}
-.layer .float{height:min(56vh,480px,66vw);animation:none;transform:translate(-50%,-50%) rotate(4deg)}
+.layer .big{line-height:.85;white-space:nowrap;opacity:.95}
+.layer .float{height:min(58vh,500px);animation:none;transform:rotate(4deg)}
 .layer .meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
 .layer .meta small{display:block;font-weight:600;opacity:.75;margin-bottom:2px}
 .layer .meta strong{font-size:20px}
 .layer .btn{--bi:var(--t);--bt:var(--c)}
 .seam{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 14px 4px rgba(255,255,255,.75),0 0 44px 10px rgba(255,255,255,.35);opacity:0;pointer-events:none;z-index:9}
-.count{position:absolute;right:max(16px,4vw);top:86px;z-index:10;display:flex;gap:8px}
+.count{position:absolute;right:max(14px,1.6vw);top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:10px}
 .count i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 0 1px rgba(0,0,0,.25);transition:transform .3s}
 .count i.on{background:#fff;transform:scale(1.35)}
 
@@ -92,7 +93,7 @@ nav a.shop{background:var(--ink);color:#fff}
 .dark{background:#0D0A0C;color:#F4EEE8;padding:110px max(16px,4vw) 90px;position:relative;overflow:hidden}
 .dark::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(closest-side at 50% 45%,rgba(236,210,160,.28),transparent 70%);pointer-events:none}
 .dark .big{--n:7;position:relative;text-align:center;color:transparent;-webkit-text-stroke:2px rgba(244,238,232,.55);white-space:nowrap}
-.duo{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw;max-width:1000px;margin:-12vw auto 0;align-items:end}
+.duo{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw;max-width:1000px;margin:28px auto 0;align-items:end}
 .duo a{display:block;text-decoration:none;text-align:center}
 .duo img{margin:0 auto;height:min(60vw,520px);width:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6));transition:transform .4s ease}
 .duo a:hover img{transform:translateY(-8px) rotate(-2deg)}
@@ -150,12 +151,15 @@ footer{background:#fff;padding:60px max(16px,4vw) 0;overflow:hidden}
 .foot a:hover{text-decoration:underline}
 .foot p{color:var(--muted);font-size:15px;margin-top:8px}
 .big,.word{font-size:min(var(--max,300px),calc(90vw / (var(--n) * .72)))}
+.stagebox .big{font-size:min(260px,calc(min(50vw,800px) / (var(--n) * .84)))}
+@media(max-width:760px){.stagebox .big{font-size:calc(88vw / (var(--n) * .72))}}
 .word{--n:7;--max:380px;font-weight:900;line-height:.78;font-family:var(--disp);font-stretch:125%;letter-spacing:-.04em;text-align:center;margin:40px 0 -2vw;white-space:nowrap}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 
+@media(max-width:760px){.hero .float{height:min(36vh,60vw)}.layer .float{height:min(34vh,56vw)}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   #intro{display:none}
@@ -294,8 +298,8 @@ footer{background:#fff;padding:60px max(16px,4vw) 0;overflow:hidden}
   const colours = [
     {name:"black", label:"Black", img:"khimar-black", c:"#E8E1D8", t:"#171214"},
     {name:"pista", label:"Pista green", img:"khimar-pista", c:"#C5D29C", t:"#26311A"},
-    {name:"dusty pink", label:"Dusty pink", img:"khimar-pink", c:"#E2A9B4", t:"#4A1424"},
-    {name:"dark green", label:"Dark green", img:"khimar-darkgreen", c:"#1E3A2A", t:"#E4EFE2"}
+    {name:"dusty<br>pink", label:"Dusty pink", img:"khimar-pink", c:"#E2A9B4", t:"#4A1424"},
+    {name:"dark<br>green", label:"Dark green", img:"khimar-darkgreen", c:"#1E3A2A", t:"#E4EFE2"}
   ];
   const fanRot = [-27, -9, 9, 27];
 
@@ -303,7 +307,7 @@ footer{background:#fff;padding:60px max(16px,4vw) 0;overflow:hidden}
   layersEl.innerHTML = colours.map((k, i) => `
     <div class="layer" style="--c:${k.c};--t:${k.t};z-index:${i + 1}" ${i ? 'aria-hidden="true"' : ""}>
       <div class="stagebox">
-        <p class="big" style="--n:${Math.max(5,k.name.length)}" aria-hidden="true">${k.name}</p>
+        <p class="big" style="--n:${Math.max(5,...k.name.split("<br>").map(w=>w.length))}" aria-hidden="true">${k.name}</p>
         <img class="float" src="img/${k.img}.webp" alt="${k.label} khimar in its package" ${i ? 'loading="lazy"' : ""}>
       </div>
       <div class="meta">
