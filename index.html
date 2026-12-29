@@ -107,6 +107,36 @@ nav a.shop{background:var(--ink);color:#fff}
 .dark .btn{--bi:#F4EEE8;--bt:#0D0A0C}
 @media(max-width:760px){.darktext{grid-template-columns:minmax(0,1fr)}}
 
+/* dupatta close-ups */
+#closeup{height:520vh;position:relative;background:#0D0A0C;color:#F4EEE8}
+.zoom{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
+.shots{position:relative;overflow:hidden}
+.shots figure{position:absolute;inset:0;margin:0;overflow:hidden}
+.shots img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.lift{filter:brightness(1.18)}
+.seam2{position:absolute;left:0;right:0;height:2px;margin-top:-1px;background:#fff;box-shadow:0 0 14px 4px rgba(255,255,255,.7),0 0 44px 10px rgba(255,255,255,.3);opacity:0;z-index:9;pointer-events:none}
+.notes{display:grid;align-items:center;padding:96px max(24px,4vw) 48px clamp(24px,5vw,90px)}
+.notes>div{grid-area:1/1;max-width:34em;opacity:0;transform:translateY(24px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.notes>.on{opacity:1;transform:none;transition-delay:.12s}
+.notes h3{font-size:clamp(34px,5vw,84px)}
+.notes p{margin-top:20px;font-size:clamp(17px,1.3vw,21px);color:#D6CCC3}
+.notes small{display:block;margin-top:16px;font-size:14px;color:#A99E95}
+.near{background:#0D0A0C;color:#F4EEE8;padding:90px max(16px,4vw) 100px}
+.near>*{max-width:1300px;margin-inline:auto}
+.near h2{font-size:clamp(36px,6vw,80px)}
+.near ul{list-style:none;padding:0;margin-block:36px 32px;display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.near li a{display:block;text-decoration:none;font-weight:600}
+.near li span{display:block;overflow:hidden;border-radius:20px;margin-bottom:12px}
+.near li img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.near li a:hover img{transform:scale(1.06)}
+.near .btn{--bi:#F4EEE8;--bt:#0D0A0C}
+@media(max-width:760px){
+  .zoom{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}
+  .notes{padding:22px 20px 28px;align-items:start}
+  .notes p{margin-top:12px}.notes small{margin-top:10px}
+  .near ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 /* undercap */
 .cap{background:#C7E3EA;color:#0F2A33;padding:100px max(16px,4vw) 90px;overflow:hidden}
 .capgrid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center}
@@ -239,6 +269,30 @@ footer{background:#fff;padding:60px max(16px,4vw) 0;overflow:hidden}
     </div>
   </section>
 
+  <section id="closeup" aria-label="Dupatta embroidery and fabric up close">
+    <div class="zoom">
+      <div class="shots" id="shots">
+        <figure data-x=".74" data-y=".78" data-z="1.9"><img src="img/dupatta-closeup-beige.webp" alt="Close-up of the beige dupatta: stitched vines and leaves, small silver sparkles and a lace edge" width="1200" height="1600" loading="lazy"></figure>
+        <figure data-x=".24" data-y=".5" data-z="1.9"><img src="img/dupatta-closeup-black.webp" alt="Close-up of the black dupatta: silver sparkles between tone-on-tone vines" width="1200" height="1600" loading="lazy"></figure>
+        <figure data-x=".34" data-y=".68" data-z="1.9"><img src="img/dupatta-closeup-lace.webp" alt="Close-up of the open lace border turning a corner on the beige dupatta" width="1200" height="1600" loading="lazy"></figure>
+        <figure data-x=".52" data-y=".4" data-z="1.7"><img class="lift" src="img/dupatta-closeup-white.webp" alt="Close-up of folded layers of the white cotton dupatta" width="1200" height="1600" loading="lazy"></figure>
+        <div class="seam2" id="seam2"></div>
+      </div>
+      <div class="notes" id="notes">
+        <div class="on"><h3>Vines you can feel.</h3><p>Curling vines are stitched across the cotton in double lines of thread. Each leaf is filled in with rows of stitching, so it sits slightly raised from the fabric.</p><small>Shown in beige</small></div>
+        <div><h3>Small sparkles.</h3><p>Tiny silver sparkles are scattered between the vines. They catch the light as the dupatta moves, while the embroidery stays close to the colour of the cloth.</p><small>Shown in black</small></div>
+        <div><h3>A lace edge.</h3><p>An open lace border, worked in thick thread with a softly scalloped rim, finishes the edge and frames the embroidery.</p><small>Shown in beige</small></div>
+        <div><h3>Light, soft cotton.</h3><p>The fabric is soft, lightweight cotton with a fine weave. One layer is slightly see-through, and it folds and drapes easily.</p><small>Shown in white</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="near" aria-labelledby="nearh">
+    <h2 id="nearh" class="rv">Four colours, up close.</h2>
+    <ul id="near"></ul>
+    <div><a class="btn" href="https://www.ebay.com/itm/237172394905" rel="noopener">Order the dupatta on eBay</a></div>
+  </section>
+
   <section class="cap" id="undercap" aria-labelledby="caph">
     <div class="capgrid">
       <div class="disc rv"><img src="img/undercap-black.webp" alt="Black NANA hijab undercap with a ribbed, ventilated design" width="415" height="470" loading="lazy"></div>
@@ -349,11 +403,43 @@ footer{background:#fff;padding:60px max(16px,4vw) 0;overflow:hidden}
     const cur = w >= .5 ? i + 1 : i;
     dots.forEach((d, k) => d.classList.toggle("on", k === cur));
   }
+  // dupatta close-ups: hold each photo while it moves in, then wipe up to the next
+  const DU = "https://www.ebay.com/itm/237172394905";
+  document.getElementById("near").innerHTML = [
+    ["Black", "black", ""], ["Beige", "beige", ""], ["White", "white", "lift"], ["Off white", "offwhite", ""]
+  ].map(([n, f, c]) => `<li class="rv"><a href="${DU}" rel="noopener"><span><img class="${c}" src="img/dupatta-closeup-${f}.webp" alt="${n} dupatta up close" width="1200" height="1600" loading="lazy"></span>${n}</a></li>`).join("");
+  const close = document.getElementById("closeup");
+  const figs = [...document.querySelectorAll("#shots figure")];
+  const notes = [...document.getElementById("notes").children];
+  const seam2 = document.getElementById("seam2");
+  figs.forEach(f => {
+    const z = +f.dataset.z, o = v => clamp((v * z - .5) / (z - 1), 0, 1) * 100;
+    f.firstElementChild.style.transformOrigin = `${o(+f.dataset.x)}% ${o(+f.dataset.y)}%`;
+  });
+  function paintClose() {
+    const r = close.getBoundingClientRect();
+    if (r.top > innerHeight || r.bottom < 0) return;
+    const q = clamp(-r.top / (r.height - innerHeight), 0, 1) * figs.length;
+    const i = Math.min(Math.floor(q), figs.length - 1);
+    let f = i < figs.length - 1 ? clamp((q - i - .7) / .3, 0, 1) : 0;
+    if (reduce) f = f < .5 ? 0 : 1;
+    const w = ease(f), cur = w >= .5 ? i + 1 : i;
+    figs.forEach((el, k) => {
+      el.style.clipPath = k <= i ? "none" : k === i + 1 ? `inset(${100 - w * 100}% 0 0 0)` : "inset(100% 0 0 0)";
+      const t = reduce ? .5 : ease(clamp((q - k + .3) / 1.1, 0, 1));
+      el.firstElementChild.style.transform = `scale(${1 + (el.dataset.z - 1) * t})`;
+    });
+    seam2.style.top = (100 - w * 100) + "%";
+    seam2.style.opacity = f > 0 && f < 1 ? 1 : 0;
+    notes.forEach((n, k) => n.classList.toggle("on", k === cur));
+  }
+
   let ticking = false;
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { paint(); ticking = false; }); } };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { paint(); paintClose(); ticking = false; }); } };
   addEventListener("scroll", onScroll, {passive: true});
   addEventListener("resize", onScroll);
   paint();
+  paintClose();
 
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
